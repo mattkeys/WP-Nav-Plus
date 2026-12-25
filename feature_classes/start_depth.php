@@ -51,7 +51,7 @@ class WP_Nav_Plus_Start_Depth
 	{
 		global $wp_nav_plus_start_depth_options;
 
-		if ( false == $wp_nav_plus_start_depth_options['start_depth'] ) {
+		if ( empty( $wp_nav_plus_start_depth_options['start_depth'] ) ) {
 			return $items;
 		}
 
