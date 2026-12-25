@@ -41,7 +41,7 @@ class WP_Nav_Plus_Limit_Offset
 	{
 		global $wp_nav_plus_limit_offset_options;
 
-		if ( false == $wp_nav_plus_limit_offset_options['limit'] && false == $wp_nav_plus_limit_offset_options['offset'] ) {
+		if ( empty( $wp_nav_plus_limit_offset_options['limit'] ) && empty( $wp_nav_plus_limit_offset_options['offset'] ) ) {
 			return $items;
 		}
 

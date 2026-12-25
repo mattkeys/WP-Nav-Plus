@@ -40,7 +40,7 @@ class WP_Nav_Plus_Menu_Segment
 	{
 		global $wp_nav_plus_menu_segment_options;
 
-		if ( false == $wp_nav_plus_menu_segment_options['segment'] ) {
+		if ( empty( $wp_nav_plus_menu_segment_options['segment'] ) ) {
 			return $items;
 		} else {
 			$segment = $wp_nav_plus_menu_segment_options['segment'];

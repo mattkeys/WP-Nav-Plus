@@ -56,13 +56,13 @@ class WP_Nav_Plus_Divided_Menu
 	{
 		global $wp_nav_plus_divided_menu_options;
 
-		if ( ! $wp_nav_plus_divided_menu_options['divider_html'] ) {
+		if ( empty( $wp_nav_plus_divided_menu_options['divider_html'] ) || '' === trim( $items ) ) {
 			return $items;
 		}
 
 		$document = new DomDocument();
 		$document->encoding = 'utf-8';
-		$document->loadHTML( mb_convert_encoding( $items, 'HTML-ENTITIES', 'UTF-8') );
+		$document->loadHTML( mb_encode_numericentity( $items, array( 0x80, 0x10FFFF, 0, 0x1FFFFF ), 'UTF-8' ) );
 		$xpath = new DOMXPath( $document );
 
 		// Calculate 'middle' of menu, then apply offset if applicable
